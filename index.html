@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=classroom">
+  <script src="vocabulary.js?v=phonetics" defer></script>
+  <script src="syllables.js?v=syllables" defer></script>
+  <script src="app.js?v=classroom-v2-rounds" defer></script>
+  <title>高中英语早读 · 人教版</title>
+</head>
+<body>
+  <main>
+    <section id="setup" aria-label="早读设置">
+      <div class="intro">
+        <h1 tabindex="-1">高中英语早读</h1>
+        <span class="badge">人教版</span>
+      </div>
+      <section class="panel" aria-labelledby="book-label">
+        <h2 id="book-label"><small>01</small> 选择分册</h2>
+        <div id="books" class="options"></div>
+      </section>
+      <section class="panel" aria-labelledby="unit-label">
+        <h2 id="unit-label"><small>02</small> 选择单元</h2>
+        <div id="units" class="options"></div>
+        <button id="start" class="primary wide" type="button">开始早读</button>
+        <p id="start-message" class="hint" role="status"></p>
+      </section>
+    </section>
+    <section id="practice" hidden aria-label="课堂跟读">
+      <div class="progress-head"><h1 id="session-title" tabindex="-1"></h1><span id="position"></span></div>
+      <progress id="progress" value="0" max="1" aria-label="已通过词数"></progress>
+      <section id="card" class="panel word-card" data-phase="lead">
+        <span id="phase" class="badge" role="status"></span>
+        <div id="english" class="english" lang="en" aria-hidden="true"></div>
+        <span id="english-original" class="sr-only" lang="en"></span>
+        <div id="phonetic" class="phonetic" lang="en-fonipa" hidden></div>
+        <div id="chinese" class="chinese"></div>
+        <div id="signal" class="signal" aria-hidden="true"></div>
+        <p id="guidance" class="guidance" role="status"></p>
+        <div class="meter">
+          <div class="meter-label">课堂音量</div>
+          <div class="meter-track" aria-hidden="true"><div id="fill"></div><i id="marker"></i></div>
+        </div>
+      </section>
+      <div class="actions">
+        <button id="replay" type="button">重听本词</button><button id="stop" type="button">结束练习</button>
+      </div>
+      <details class="tuning">
+        <summary>音量设置</summary>
+        <div class="tuning-body">
+          <div class="meter-label"><label for="threshold">音量门槛</label><output id="threshold-value" for="threshold">35</output></div>
+          <input id="threshold" type="range" min="5" max="95" value="35">
+        </div>
+      </details>
+    </section>
+    <section id="result" class="panel result" hidden aria-label="早读结果">
+      <div class="result-mark" aria-hidden="true">✓</div>
+      <h1 id="result-title" tabindex="-1"></h1>
+      <p id="result-detail"></p>
+      <div class="actions">
+        <button id="back" class="primary" type="button">返回选单元</button>
+        <button id="again" type="button">再练一遍</button>
+      </div>
+      <p id="result-message" class="hint" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
